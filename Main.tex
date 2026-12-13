@@ -1,0 +1,669 @@
+\documentclass[sensors,article,accept,moreauthors,pdftex]{mdpi}
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{22}
+\issuenum{5}
+\articlenumber{2070}
+\pubyear{2022}
+\copyrightyear{2022}
+\externaleditor{Academic Editor: Simone Borri}
+\datereceived{31 January 2022}
+\dateaccepted{4 March 2022}
+\datepublished{7 March 2022}
+\hreflink{https://doi.org/10.3390/s22052070}
+\setlength{\headheight}{26pt}
+
+\Title{On-axis Optical Bench for Laser Ranging Instruments in future gravity missions}
+
+\TitleCitation{On-axis Optical Bench for Laser Ranging Instruments in future gravity missions}
+
+\newcommand{\orcidauthorA}{0000-0003-0553-4362} %% Yang
+\newcommand{\orcidauthorB}{0000-0002-5064-4619} %% Kohei
+\newcommand{\orcidauthorC}{0000-0002-6300-5226} %% Miguel
+\newcommand{\orcidauthorD}{0000-0001-5409-926X} %% Daikang
+\newcommand{\orcidauthorE}{0000-0002-7613-3681} %% Esteban
+\newcommand{\orcidauthorF}{0000-0003-1661-7868} %% Gerhard
+
+\Author{Yichao Yang $^{1,3}$\orcidA{}, Kohei Yamamoto $^{2}$\orcidB{}, Miguel Dovale \'Alvarez  $^{2}$*\orcidC{}, Daikang Wei  $^{2}$\orcidD{}, Juan Jos\'e Esteban Delgado $^{2}$\orcidE{}, Vitali M\"{u}ller $^{2}$, Jianjun Jia $^{1,4}$ and Gerhard Heinzel $^{2}$*\orcidF{}}
+
+\AuthorNames{Yichao Yang, Kohei Yamamoto, Miguel Dovale \'Alvarez, Juan Jose Esteban Delgado, Vitali M\"{u}ller, Jianjun Jia and Gerhard Heinzel}
+
+\AuthorCitation{Yang, Y.; Yamamoto, K.; Dovale \'Alvarez, M.; Esteban Delgado, J.J.; Heinzel,G.; M\"{u}ller,V.; Jia, J.}
+
+\address{%
+$^{1}$ \quad Key Laboratory of Space Active Opto-electronics Technology, Shanghai Institute of Technical Physics, Chinese Academy of Sciences, Shanghai 200083, China; yangyichao@mail.sitp.ac.cn\\
+$^{2}$ \quad Max-Planck-Institut f\"ur Gravitationsphysik (Albert-Einstein-Institut) and Institut f\"ur Gravitationsphysik, Leibniz Universit\"at Hannover, Callinstrasse 38, D-30167 Hannover, Germany; kohei.yamamoto@aei.mpg.de (K.Y.); miguel.dovale@aei.mpg.de (M.D.A.); juan.jose.esteban@aei.mpg.de (J.J.E.D.); gerhard.heinzel@aei.mpg.de (G.H.)\\
+$^{3}$ \quad School of Electronic, Electrical and Communication Engineering, University of Chinese Academy of Sciences, Beijing 100049, China;\\
+$^{4}$ \quad School of Physical Sciences, University of Chinese Academy of Sciences, Beijing 100049, China;}
+\corres{Correspondence: miguel.dovale@aei.mpg.de (M.D.A.) and gerhard.heinzel@aei.mpg.de (G.H.)}
+
+\abstract{The Laser Ranging Interferometer onboard the Gravity Recovery and Climate Experiment Follow-On mission proved the feasibility of an interferometric sensor for inter-satellite length tracking with sub-nanometer precision, establishing an important milestone for space laser interferometry and the general expectation that future gravity missions will employ heterodyne laser interferometry for satellite-to-satellite ranging. In this paper we present the design of an on-axis optical bench for next-generation laser ranging which enhances the received optical power and the transmit beam divergence, enabling longer interferometer arms and relaxing the optical power requirement of the laser assembly. All design functionalities and requirements are verified by means of computer simulations. A thermal analysis is carried out to investigate the robustness of the proposed optical bench to the temperature fluctuations found in orbit.}
+
+\keyword{GRACE, laser interferometry, inter-satellite ranging, heterodyne readout.}
+
+
+\begin{document}
+
+\section{Introduction}
+
+The Gravity Recovery and Climate Experiment (GRACE) mission~\cite{Tapley2004}, in orbit since March 2002 to the end of its science mission in October 2017, was a joint mission of the National Aeronautics and Space Administration (NASA) and the German Aerospace Center (DLR). Twin satellites, in a trailing formation flying $\sim 500$\,km above the Earth with a nominal separation of 200\,km on a near polar orbit, mapped the variations of the Earth's gravity field. The primary science instrument was an inter-satellite microwave ranging system in K/Ka-band that tracked the distance between the satellites and its rate of change with a sensitivity down to 0.1\,$\upmu$m/s, enabling the detection of the tiny variations in the Earth's gravitational pull over the trailing satellites. To continue observing the Earth's varying gravity field, the Gravity Recovery and Climate Experiment Follow-On (GRACE-FO) mission~\cite{Kornfeld2019} was launched in May 2018, again as a US-Germany collaboration.
+
+A key feature of the GRACE-FO mission was the inclusion of the Laser Ranging Interferometer (LRI) as a technology demonstrator to perform the range measurement with higher precision than its microwave counterpart. Using the range measurement data in combination with precise orbit determination via Global Positioning System (GPS) instruments and on-board accelerometers, scientists regularly construct a detailed monthly gravity field map of the Earth, providing a unique global view of the Earth's surface mass distribution.
+
+The GRACE and GRACE-FO observations reveal the effects of climate change over time, and enable future predictions, quantifying the loss of mass from ice sheets and glaciers, the contribution of water influx to sea level rise, as well as monitoring changes in underground water reserves, and in the hydrological cycle~\cite{Tapley2019, Velicogna2020, Landerer2020}.
+
+The LRI in GRACE-FO enabled the first laser interferometer link between distant satellites, and provided range measurements with a sensitivity of 200\,pm/$\sqrt{\text{Hz}}$ at 1\,Hz, more than 3 orders of magnitude lower than the $0.6\,\upmu\mathrm{m}/\sqrt{\mathrm{Hz}}$ noise of the primary microwave ranging instrument~\cite{Spero2021}. The GRACE-FO LRI also served as a technology demonstrator for the ESA-NASA Laser Interferometer Space Antenna (LISA) mission~\cite{LISA}, as well as the Chinese space-borne gravitational wave observatories Taiji~\cite{Luo2020} and TianQin~\cite{Luo2016} missions. 
+
+The GRACE-FO LRI, as a technology demonstrator and not the primary science instrument, had restrictions on its design, e.g., volume, mass, instrument accommodation, and relaxed requirements on reliability and lifetime. After the success of the GRACE-FO LRI, the next generation of gravity missions are expected to use laser interferometry as the primary measurement principle.
+
+The optical bench (OB) is a central part of the LRI. Its primary purpose is to receive light from the remote satellite and combine it with a locally generated reference beam (LO) in order to extract their relative phase. The most promising phase measurement principle continues to be optical heterodyne detection~\cite{Mandel2020, Muller2017PhD, Francis2017}. In addition, the OB emits laser light with a well-defined phase that is obtained by phase-locking to the received light. A secondary purpose of the OB is to measure the angle of the incoming light w.r.t.~an OB frame of reference. This allows inference of the misalignment of the receiver S/C relative to the inter-satellite line-of-sight. This information is used in the LRI to actuate on the pointing of the transmitted beam to the remote S/C, and can be used in future missions to actuate in the attitude of the local S/C, in order to enhance the optical link power, keep the link stable, and minimize secondary noise sources.
+
+In the GRACE-FO mission, the LRI OB followed an ``off-axis'' design~\cite{Nicklaus2017}, where the receiving (RX) light and the transmitting (TX) light propagate into and out of the OB through separate apertures, namely the RX and TX apertures, and follow different paths along the OB. This type of design can lead to instruments with fewer optical components compared to the ``on-axis'' topology, where the RX and TX beam paths coincide, and the OB features a single aperture (Figure~\ref{figure:on-axis}). The on-axis topology requires using polarizing optics in order to optimally combine the RX and LO light at the photodetectors, potentially yielding a more complex optical setup. However, due to the shared optical path between the RX and TX beams, an on-axis design has the potential to use a single baffle and a single telescope for both RX light reception and TX light transmission. The OB design based on a lens retroreflector proposed by M\"uller~\cite{Muller2017PhD}, and the design based on a corner cube retroreflector proposed by Mandel et al.~\cite{Mandel2020}, are both examples of on-axis topologies. For optical benches of space-borne interferometers with baselines longer than $10^6$ meters, such as those proposed for gravitational wave detection missions, the on-axis OB topology is the scheme of choice.
+
+\begin{figure}
+\centering
+\includegraphics[scale=0.8]{fig1.pdf}
+\caption{Design concept of an on-axis optical bench for a next generation LRI. The receive and transmit beams (RX and TX respectively) propagate into and out of the optical bench through the same aperture, where their paths coincide.}
+\label{figure:on-axis}
+\end{figure}
+
+In this paper we present the design of an on-axis OB for laser ranging in future gravity missions. Our design presents the following features:
+\begin{itemize}
+	\item Two quadrant photoreceivers in balanced detection configuration capture the length and angular signals of the RX-LO heterodyne interference.
+	\item Five two-lens imaging systems using a total of four lenses (each lens is shared by more than one system) serve as beam compressors for the LO and RX beams, and beam expander for the TX beam, enhancing the light collecting area and decreasing the TX beam far field divergence;
+	\item A fast steering mirror actuates on the tip and tilt of the LO beam using the differential wavefront sensing signals of the RX-LO beatnote, maximizing the heterodyne efficiency of the interferometer, thus yielding phase signals with optimal signal-to-noise ratio, regardless of the attitude of the local S/C;
+	\item The RX and LO imaging systems minimize the RX and LO beam walk at the photodiodes irrespective of the attitude of the local satellite, greatly reducing the coupling of attitude jitter to the inter-satellite range measurement, and keeping the detection system in a stable operating point;
+    \item The TX imaging system, in combination with the actuation of the fast steering mirror on the locally generated beam, ensures accurate TX beam pointing to the remote S/C, eliminating the need for a retroreflector;
+    \item The imaging system magnifications can be tuned to flexibly adjust the size of the beams to match the RX/TX aperture, as well as the active area of the photodiodes.
+\end{itemize}
+
+
+The paper is structured as follows: In Section~\ref{section:ob_design} we detail the design of the proposed OB. In Section~\ref{section:results} we present the computer model of the optical bench and the results of simulating S/C angular motion, including an account of thermoelastic effects and refractive index variations due to in-orbit temperature fluctuations. Finally, in Section~\ref{section:conclusions} we summarize our findings.
+
+
+\section{On-axis LRI optical bench design}
+\label{section:ob_design}
+
+Some general design requirements apply to the OB regardless of the topology. One key requirement is that a sufficient amount of light is transferred from the receive aperture (RX aperture) to the photodetectors in order to enable stable phase-tracking whilst maintaining the phase fidelity of the light by mitigating disturbances from diffraction due to clipping and from stray light. For a wavelength of approximately 1\,$\upmu$m the received light power should exceed 10\,pW at the photoreceivers~\cite{Muller2017PhD}, since that corresponds to a carrier-to-noise density (CNR) of $\sim 70$\,dB-Hz considering the current technology of photoreceivers, lasers and phasemeters. Though phase-tracking at lower CNR values has been demonstrated in lab experiments~\cite{Francis2014, Dick2008}, a value of 70\,dB-Hz guarantees cycle-slip-free tracking with sufficient margin and robustness against disturbances from thruster firings, sun-blindings, micro-meteorite impacts, etc. An automatic beam alignment system using a fast steering mirror (FSM) can further enhance the robustness, since it maximizes the interferometric contrast and therefore the CNR with high gain and bandwidth at the local S/C, and ideally also the transmitted power to the remote S/C due to an optimization of the direction of the transmitted beam.
+
+Another key requirement of the OB is the feature of a well-defined and stable virtual reference point (RP) that is physically accessible in order for it to be co-located with the S/C center-of-mass (c.m.), such that the measured range is invariant under small rotations of the S/C around this point in an arbitrary axis. Considering integration tolerances, thermal variations, launch vibrations, thermo-elastic deformations and settling effects from the transition to space, a reasonable value for the in-flight tilt-to-length (TTL) coupling is of the order of $100\,\upmu$m/rad, which has been demonstrated by the GRACE-FO LRI \cite{Wegener2020}, and, to some extent, can be reduced further by in-flight calibrations.
+
+The OB also has to ensure that the RX and LO beams remain well aligned, maintaining good interferometric contrast regardless of the attitude of the local S/C. Moreover, the OB has to provide a TX beam that is well aligned to the inter-satellite line-of-sight, thereby optimizing the optimal link. The acceptable pointing stability is typically of the order of the divergence angle. For laser interferometers employing fundamental Gaussian beams, the intensity at the misalignment angle drops by $e^{-2}=13.5$\%, or by 8.6\,dB in terms of CNR. Typical divergence angles are of the order of $100\,\upmu$rad (see Table~\ref{table:configurations} for exact values of the TX beam divergence in various optical bench configurations).
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.2]{fig2.pdf}
+    \caption{Optical bench layout. The green arrows depict the path and direction of the local oscillator and transmit beams, which originate from a single beam injected into the bench via a fiber injector. The red arrows depict the path and direction of the receive beam, which couples into the bench via mirror M1. The polarization state of each beam is indicated (RHC: right hand circular; LHC: left hand circular). The receive and transmit reference points (RX/TX RP) coincide in the left focal plane of lens L3, along the optical axis between mirrors M3 and M1. The RX/TX RP is imaged into the spacecraft center-of-mass, where an accelerometer is located. The range measurement is invariant under rotations of the spacecraft around this point. The receive and local oscillator beams interfere at polarizing beamsplitter PBS1, and are captured by the pair of quadrant photodiodes QPD1 and QPD2 in balanced detection configuration.}
+    \label{figure:setup}	
+\end{figure}
+
+Based on the aforementioned requirements, an optical bench design has been carried out as part of the development of a laser ranging instrument for future gravity missions. The design comprises a series of Keplerian telescope imaging systems, in contrast with other realizations employing corner cube retroreflectors, such as that proposed by Mandel et al~\cite{Mandel2020} and by Nicklaus et al~\cite{Nicklaus2020}.
+
+TTL coupling is the leading source of noise in the range measurement at low frequencies. Careful optimization of the optical bench leads to a design TTL coupling well below 100$\,\upmu$m/rad. However, it is expected that the final in-orbit TTL coupling is larger, at the level of $\sim 100\,\upmu$m/rad, due to integration tolerances, settling effects from ground to space, and uncertainties and variations in the c.m.\ position. These external effects make a prediction of the low-frequency ranging sensitivity difficult, but future missions are expected to exhibit lower satellite pointing errors that drive the TTL error~\cite{Nicklaus2020} and post-processing correction of the TTL could further reduce the dominant TTL error~\cite{Wegener2020}.
+
+At higher frequencies (above $\sim$40\,mHz) the sensitivity is limited by residual frequency fluctuations of the laser, arising from the instability of a reference optical cavity or of an atomic standard. The coupling of laser frequency noise into the range measurement can be estimated by the fractional frequency noise of the laser scaled by the S/C separation~\cite{Sheard2012}. For example, the 1064\,nm laser on GRACE-FO was stabilized in-flight to a frequency noise below 1\,Hz/$\sqrt{\mathrm{Hz}}$ resulting in a ranging sensitivity below 1\,nm/$\sqrt{\mathrm{Hz}}$ for a S/C separation of approximately 200\,km and at a Fourier frequency of 1\,Hz~\cite{Abich2019}. At large inter-satellite distances, the interferometer may become shot-noise-limited due to the decreased received optical power, resulting in a CNR-limited sensitivity. Optical bench designs with intrinsically higher CNR values can therefore lead to a sensitivity enhancement and enable longer baselines.
+
+The design of the proposed OB is depicted in Figure~\ref{figure:setup}. The RX beam enters the OB via mirror M1, which images the virtual RP (i.e., the S/C c.m.) into the RX/TX reference point aperture located in the OB. The LO and TX beams both originate from a single beam that is injected into the bench via a fiber injector. After passing a suitably aligned polarizer, this initial beam contains 8\% p-polarized and 92\% s-polarized light, and through interacting with the polarizing beamsplitter PBS2, the beam is split into the TX beam (p-pol), which is transmitted out of the spacecraft via the same path as the RX beam, and the LO beam (s-pol), which propagates to PBS1 where it interferes with the RX beam. The RX-LO beatnote is then captured by both quadrant photodiodes QPD1 and QPD2 in a balanced detection scheme. A total of three retarder waveplates (WP1, WP2, and WP3) are placed north, west and east of PBS2 in order to keep all beams in orthogonal polarization states prior to the RX-LO interference at PBS1. The main purpose of introducing WP2 with its slow axis at 22.5 degrees is to allow both the local and the remote S/C optical benches to share identical optical layouts, as they both receive and transmit beams with -45 and +45 degree linear polarizations respectively.
+
+Mirrors M3 and M1 fold the light path, reducing the footprint of the OB, and providing sufficient space for the installation of the accelerometer, also depicted in Figure~\ref{figure:setup}. Mirror M1 can also deflect the light out of the XY plane, in case that the S/C c.m. were out-of-plane from the OB. The position and orientation of M1 can be adjusted during the integration of the instrument to achieve collocation of the S/C c.m. and the RP, which greatly simplifies the placement of the OB itself.
+
+The acquisition system is composed of an imaging system and a focal plane detector to image the RX light. Such a scheme is commonly used in space laser communication terminals~\cite{Kaushal2017}. A critical requirement is the alignment stability of the optical axis of the interferometer with respect to the acquisition system, which is in our opinion a well-known and solvable challenge for space missions with optical instruments.
+
+Angular motion of the local spacecraft perturbs the RX-LO wavefront overlap, yielding average and huge differential and parasitic common-mode phase changes at the different segments of the quadrant photodiodes. In contrast, angular motion of the distant spacecraft yields changes of the received light power, but leaves the wavefront overlap largely unaffected. The differential phase between QPD segments, i.e., the differential wavefront sensing signals $\text{DWS}_{\text{h}}$ and $\text{DWS}_{\text{v}}$~\cite{Heinzel2020}, measure the relative tilt and tip between the interfering fields. In consequence, the DWS signals can be used in a feedback loop for transmit beam pointing or for spacecraft attitude control. In our OB design, two independent control loops are used to actuate the tip and tilt degrees of the FSM, yielding $\text{DWS}_{\text{h}} \sim 0$ and $\text{DWS}_{\text{v}} \sim 0$, as sensed by one of the quadrant photoreceivers, thus ensuring that the interfering fields' phasefronts are aligned at the detectors regardless of the S/C attitude.
+
+The cross coupling of the angular jitter of the spacecraft into the interferometric range measurement, or TTL coupling, is of critical importance, and can be suppressed to a large extent by means of employing suitable imaging systems (IS). These consist of a set of lenses that are placed in the beam path, and together image the point of rotation of the beam onto the center of the photodiodes such that the detector is in a pupil plane where beam walk is minimized while the angular tilt of the wavefront is maximized. They also serve the purpose of compressing or enlarging the beams according to what is desired, e.g., to adapt the size of the interfering beams to the active area of the photodiodes, or to enlarge the size of the transmit beam in order to decrease its divergence. In the proposed OB architecture, a total of five two-lens Keplerian telescope imaging systems are implemented: two of the so-called RX IS, which share lens L3 (L3-L1 and L3-L2); two of the so-called LO IS, which share lens L4 (L4-L1 and L4-L2); and the so-called TX IS (L4-L3). All of these imaging systems contain mirrors, beamsplitters and waveplates between the first and second lens.
+
+The RX IS's keep the received light beam at a fixed position on the photoreceivers independent of the incidence angle at the receive aperture, and the LO IS's do the same for the local oscillator beam independent of the steering mirror state. On the other hand, the TX IS ensures that, when the FSM actuation with closed DWS loops is engaged, the transmit beam propagates antiparallel to the received light, i.e., the local spacecraft ``points'' accurately at the remote spacecraft with its TX beam.
+
+In the RX and LO imaging systems, the first lens acts on only one of the two interfering beams, while the second lens acts on both beams. The resulting configuration departs significantly from other interferometers employing imaging systems to suppress TTL coupling, where all lenses are placed after the interferometer's beam combiner~\cite{Chwalla2020, Nicklaus2017, Muller2017PhD, Mandel2020}, and is therefore the subject of scrutiny in this paper.
+
+ The lenses used in the model are available off-the-shelf from a popular lens manufacturer. The use of free-form lenses for TTL coupling reduction in similar precision interferometers has been studied in~\cite{Schuster17PhD}, and does not offer a significant advantage in terms of raw TTL coupling suppression. Fused silica substrates are chosen due to the excellent transmission properties and low coefficient of thermal expansion.
+
+A notable feature of this setup is that a relationship is established between the angular magnifications of the RX, LO, and TX imaging systems,
+\begin{equation}
+\label{three_m_abs}
+|m_{\text{RX}}|=\frac{|m_{\text{LO}}|}{|m_{\text{TX}}|},
+\end{equation}
+where $m_{\text{RX}}$, $m_{\text{TX}}$ and $m_{\text{LO}}$ are the angular magnifications of the respective imaging systems. The signs of the angular magnifications depend on the specific OB layout. The beam angle w.r.t.~the optical axis at the entrance pupil of each imaging system ($\alpha_{i,\text{IN}}$), and the angle at the exit pupil ($\alpha_{i,\text{OUT}}$) are given by (we work in two-dimensional space for simplicity)
+\begin{equation}
+\alpha_{i,\text{OUT}} = m_{i}\cdot\alpha_{i, \text{IN}},
+\label{equation:input-output-angles}
+\end{equation}
+where $i=\left\{\text{RX,~LO,~TX}\right\}$. The sign of these angles follows the Cartesian Sign Convention: acute angles are positive when produced by anti-clockwise rotation from the optical axis, and negative when produced by clockwise rotation. In our design $\alpha_{\text{TX,IN}} = \alpha_{\text{LO,IN}}$, since the TX and LO imaging systems share lens L4 (see Figure~\ref{figure:setup}). Moreover, by actuating the FSM using DWS, the setup ensures that $\alpha_{\text{RX,OUT}}=\alpha_{\text{LO,OUT}}$. Therefore, assuming that $m_{\text{RX}}= m_{\text{LO}} / m_{\text{TX}}$ can be obtained through a specific OB layout, Equation~\ref{equation:input-output-angles} can be used to show that the setup can ideally produce perfect TX beam pointing to the remote S/C,
+\begin{equation}
+\label{RX_IN_and_TX_OUT}
+\alpha_{RX,IN} = \frac{m_{LO}}{m_{RX}}\cdot\alpha_{LO,IN}=m_{TX}\cdot\alpha_{TX,IN}=\alpha_{TX,OUT}.
+\end{equation}
+The sign of the in-plane angular magnification of a Keplerian telescope is determined by the number of reflections in its optical path. An even (odd) number of reflections on the optical path leads to negative (positive) angular magnification. Using beam splitters and mirrors, the OB can therefore be designed such that $m_{\text{RX}}= m_{\text{LO}} / m_{\text{TX}}$ is verified.
+   
+To illustrate the flexibility of the proposed OB design, Table~\ref{table:configurations} shows the resulting heterodyne efficiency $\eta$ and carrier-to-noise density CNR for two OB configurations (``A'' and ``B'') differing in the radius of the injected local beam. Both configurations feature an aperture of radius $r_{\text{TX/RX AP}}=8\,$mm, and QPDs with active area radii of 0.5\,mm. The effective focal lengths of the selected lenses, measured by 589\,nm light, are: $f_{\text{L1}}=f_{\text{L2}}=12.7\,$mm, $f_{\text{L3}}=200\,$mm, and $f_{\text{L4}}=75.6\,$mm. The best performance out of the two proposed configurations is achieved in the ``A'' configuration, yielding a heterodyne efficiency of 0.85 and a CNR of 94\,dB.
+
+The two aforementioned OB configurations are compared in Table~\ref{table:configurations} against the original GRACE-FO LRI OB, as well as two modified versions with the same aperture design and RX IS lenses as the new LRI OB ``A'' design. As illustrated by the ``Modified 1'' design, since the magnification of each beam cannot be adjusted independently in GRACE-FO, the beam size mismatch between the RX and LO beams at the surface of the photodetectors results in a degradation of heterodyne efficiency. Even if the RX and TX apertures are increased, the CNR does not improve significantly compared to the original design. As illustrated by the ``Modified 2'' design, greatly enlarging the waist radius of the local oscillator beam leads to similar CNR performance as the new LRI OB ``A'' design, at the expense of the increased optical complexity of achieving such a large waist size.
+\begin{table}
+\renewcommand{\arraystretch}{1.25}
+\center
+\caption{Comparison of some optical parameters between two configurations of the proposed LRI OB design, the GRACE-FO LRI OB, and two modified versions of the GRACE-FO LRI OB. $r_{\text{TX/RX AP}}$ is the receive/transmit aperture; $\omega_{0}$ is the waist radius of the local oscillator beam after the fiber injector; $m_i^{-1}$ with $i=\left\{\text{RX,~LO,~TX}\right\}$ are the linear magnifications of the RX, LO and TX imaging systems respectively; $\eta$ is the heterodyne efficiency of the RX-LO beatnote; $\theta_{\mathrm{TX}}$ is the half-angle divergence of the TX beam out of the aperture; CNR (ideal) is the resulting carrier-to-noise density for perfectly aligned local and remote satellites; CNR (misaligned) is the resulting carrier-to-noise density considering a $50\,\upmu$rad misalignment of the local S/C with respect to the line-of-sight to the remote S/C~\cite{Nicklaus2017,Muller2017PhD}.}
+\label{table:configurations}
+\begin{tabular}{r c c c c c}
+\toprule
+ & \rotatebox[origin=c]{80}{New LRI OB ``A''} & \rotatebox[origin=c]{80}{New LRI OB ``B''} & \rotatebox[origin=c]{80}{GRACE-FO} & \rotatebox[origin=c]{80}{GRACE-FO Mod 1} & \rotatebox[origin=c]{80}{GRACE-FO Mod 2} \\
+\midrule
+$r_{\text{TX/RX AP}}$ & 8\,mm & 8\,mm & 4\,mm & 8\,mm & 8\,mm \\
+$\omega_{0}$ & 2.5\,mm & 1\,mm & 2.5\,mm & 2.5\,mm & 6.6\,mm \\
+$|m_{\text{RX}}^{-1}|$ & 0.064 & 0.064 & 0.125 & 0.064 & 0.064 \\
+$|m_{\text{LO}}^{-1}|$ & 0.168 & 0.168 & 0.125 & 0.064 & 0.064 \\
+$|m_{\text{TX}}^{-1}|$ & 2.646 & 2.646 & n/a & n/a & n/a \\
+$\eta$ & 0.85 & 0.23 & 0.67 & 0.2 & 0.85  \\
+$\theta_{\mathrm{TX}}$ & 65\,$\upmu$rad & 131\,$\upmu$rad & 149\,$\upmu$rad & 138\,$\upmu$rad & 65\,$\upmu$rad  \\
+CNR (ideal) & 94.2\,dB & 82.9\,dB & 81.2\,dB & 82.5\,dB & 94.9\,dB \\
+CNR (misaligned) & 88.8\,dB & 81.4\,dB & 80.0\,dB & 81.2\,dB & 89.5\,dB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\section{Optical simulations}
+\label{section:results}
+
+In order to realize the OB design, we built an optical model using the interferometer simulation software IFOCAD~\cite{Ifocad}, a collection of C++ libraries for simulating laser interferometers. The OB components, such as the beam splitters and mirrors, the lenses, and the photoreceivers, are parametrized and included in the model. IFOCAD provides methods for tracing general astigmatic Gaussian beams through three-dimensional space, as well as for computing the relevant two-beam interferometric signals, such as the heterodyne efficiency, the longitudinal pathlength signal (LPS) and differential wavefront sensing (DWS) signals~\cite{Wanner12OC}. The LPS sensed by a single element photodiode is computed as
+\begin{equation}
+	s_{\text{LPS}} \equiv \frac{\phi}{k} = s + \frac{1}{k}\arg\left(\iint  E_1 E_2 ^{\ast} dS_{\text{pd}} \right),
+	\label{equation:LPS}
+\end{equation}
+where $\phi$ is the interferometric phase, $k=2\pi/\lambda$ is the wave number, $s$ is the macroscopic accumulated optical pathlength difference during beam propagation through the setup, $E_1$ and $E_2$ are the complex amplitudes of the interfering beams, and $dS_{\text{pd}}$ is a surface element in the detector surface. There exist several variants of the LPS signal for a QPD~\cite{Wanner2015}, of which we use the ``average phase'' definition, where the LPS is computed as the average phase over the four detector segments $s_{\text{LPS}} = (\phi_A+\phi_B+\phi_C+\phi_D)/4k$, where $\phi_{A\dots D}$ are the interferometric phases measured by each of the QPD segments. Note that $s_{\text{LPS}}$ takes into account any effects stemming from the transverse distributions of the two interfering beams in the detector plane, as well as Gouy phase shifts, which are known to be potential sources of error in precision interferometers~\cite{Yoshino2020}. Polarization and stray light effects are neglected in the simulation, and will be the subject of future investigations. Parasitic polarization states, polarization fluctuations, and ghost beams, can couple to the LPS and DWS signals, and could have an impact on the interferometer performance~\cite{Kaune2021PhD, Isleif2018PhD}.
+
+\begin{figure}
+\includegraphics[scale=1]{fig3.pdf}
+\caption{Amplitude and phase of the ``flat-top'' RX beam at the receive aperture and at the surface of QPD1, in the horizontal direction. The dashed lines indicate the boundaries of the aperture and the active area of the photodiode respectively. The RX beam is modelled in IFOCAD using the mode-expansion method. The amplitude of the local oscillator beam at QPD1 is shown in red, showing good spatial overlap with the RX beam, in spite of the much larger peak amplitude.}
+\label{figure:mem}
+\end{figure}
+
+As shown in Figure~\ref{figure:setup}, the RX beam, which has propagated for the inter-satellite distance of $\sim 200\,$km, is clipped to a radius of 8\,mm by the RX/TX RP aperture located on the OB, and the diffracted beam's amplitude and phase profile is nearly flat. To simulate this ``flat-top'' beam, the mode-expansion method (MEM)~\cite{Mahrdt2014PhD} is adopted. In the MEM, the electrical field of the incoming Gaussian beam $E(x,y)$ is decomposed into Hermite-Gaussian modes $u_{mn}(x,y;q)$,
+\begin{equation}
+E_{\rm MEM}(x,y)=\sum^{N_{\rm max}}_{m=0}\sum^{N_{\rm max}-m}_{n=0}a_{mn}u_{mn}(x,y;q)\exp(-iks), \label{eq:mem}
+\end{equation}
+where $a_{mn}$ is the mode amplitude, $k$ is the wavenumber, $s$ is a propagation distance, and $N_{\rm max}$ is the maximum expansion order, which limits the decomposition performance. Once the relative mode amplitudes are derived at the aperture, they are invariant through the paraxial propagation of the modes to the detectors downstream. Hence, the electrical field at an arbitrary plane along the optical axis can be computed as the sum over the Hermite-Gaussian modes propagated up to that plane. Figure~\ref{figure:mem} shows the amplitude and phase of the RX beam at the receive aperture and at the surface of QPD1, as obtained via the MEM simulation.
+
+The IFOCAD model is built based on the ``B'' configuration from Table~\ref{table:configurations}, and it is drawn using OPTOCAD, a Fortran 95 module for tracing Gaussian TEM00 beams through an optical setup~\cite{Optocad} (Figure~\ref{figure:ob-sim}). The B configuration is chosen due to the smaller size of the beam injected into the OB, which is straightforward to realize using commercially available fiber injectors.
+
+\begin{figure}[h]
+\includegraphics[scale=1]{fig4.pdf}
+\caption{LRI OB as modelled in IFOCAD and drawn in OPTOCAD. The RX beams starts at the receive aperture (red). The TX and LO beams stem from the beam injected into the OB by the fiber injector (blue). The baseplate assumed in the thermal analysis is drawn as a rectangle enclosing all of the OB components.}
+\label{figure:ob-sim}
+\end{figure}
+
+ After the OB components are initialized in the model, the imaging systems are optimized by tuning the positions of the photodiodes, of lens L3, of the receiving aperture, and of mirror M2, in the following steps: first, the QPD positions are fine-tuned along the nominal optical axis in order to minimize the beam walk of the LO beam on the detector planes, under both pitch and yaw motions of the steering mirror; second, the position of L3 is fine-tuned to minimize the separation between the front focal point of L1 and the effective focal point of the system composed of L3, WP2, PBS2, WP1 and PBS1; third, the position of the receiving aperture is fine-tuned to minimize the interferometer's TTL coupling, as sensed by both quadrant photodiodes, under pitch and yaw rotations of the S/C with an active steering mirror (i.e., using the DWS signals to actuate on the steering mirror's pitch and yaw degrees of freedom in order to yield optimally overlapped phasefronts between the RX and LO beams at the detectors); lastly, the position of M2 is fine-tuned such that the effective focal point of the TX IS is located at the RX/TX RP, and thus near-perfect TX beam pointing to the remote S/C is achieved. In the resulting configuration, the interferometer with closed-loop control of the steering mirror becomes largely insensitive to the angular motion of the S/C.
+
+\begin{figure}
+\includegraphics[scale=0.15]{fig5.pdf}
+\caption{Depiction of local S/C TTL coupling simulation. The RX beam (red) starts at the local RX RP with the expected size after having propagated for the inter-satellite distance, and a certain rotation angle to simulate S/C angular motion. The RX beam interferes with the LO beam (green) and their beatnote is captured by the photodetectors.}
+\label{figure:local-ttl}
+\end{figure}
+
+\begin{figure}
+\includegraphics[scale=0.15]{fig6.pdf}
+\caption{Depiction of the TX beam TTL coupling simulation. The TX beam (green) propagates to the preset distant OB where it interferes at a single-element photodiode with a Gaussian beam large enough such that the distant system acts as a perfect transponder.}
+\label{figure:distant-ttl}
+\end{figure}
+
+These functionalities are quantitatively evaluated at the local S/C, and TTL coupling is measured both at the local S/C and at the distant S/C in perfect-transponder mode. First, an RX beam of the expected size after having propagated through the inter-satellite path is originated at the local RX RP, i.e., at the center of the receive aperture (Figure~\ref{figure:local-ttl}). This beam is tilted in the pitch and yaw degrees of freedom to simulate angular motion of the S/C around its c.m.; The RX beam is propagated through the setup, and it is interfered with the LO beam whilst the FSM is being actively controlled using DWS loops to obtain optimal RX-LO overlap at the detectors. The LPS variations are measured, and the local TTL coupling is evaluated by varying the misalignment angles.
+
+Then, the position of a distant single-element photodiode (SEPD) representing the remote OB is derived by intersecting the initial RX beam direction with a sphere of 200\,km radius centered around the unfolded RX RP (Figure~\ref{figure:distant-ttl}). The locally generated TX beam is propagated to this SEPD in the far field, where it is interfered with a large Gaussian beam acting as LO beam for the remote S/C OB. The radius of this LO beam is set large enough such that this distant system acts as a perfect transponder, i.e., such that it measures a range unaffected by the wavefront of the interfering beams. The LPS measured by the distant SEPD is obtained and the TX beam TTL coupling is evaluated.
+
+The results are depicted in Figure~\ref{figure:opt-sim-1}, which shows the variation of relevant quantities as a function of RX beam angle in both the pitch and yaw degrees of freedom for the interferometer with closed-loop control of the steering mirror. The figure shows (in order from top to bottom) the position acquired by the active steering mirror under a given misalignment; the measured in-loop (QPD1) and out-of-loop (QPD2) horizontal and vertical DWS signals; the deviation of the transmitted beam with respect to the inter-satellite line of sight; the RX and LO beam walk at the photodetectors; the TTL coupling experienced at the local S/C; and the TX beam TTL coupling measured at the distant S/C in perfect-transponder mode. Note that the out-of-loop DWS signals are small but orders of magnitude greater than the in-loop signals due to the asymmetry between the reflection and transmission ports of PBS1. The TX beam TTL coupling is limited by the numerical error of double precision. 
+
+The installation error of M2 directly affects the OB's retro-reflective function by changing the position of the TX RP, thereby introducing extra TTL coupling to the range measurement. This effect is modelled and characterized, and it is determined that with positional tolerances of 0.05\,mm and angular tolerances of 50\,${\upmu}$rad, the extra TTL coupling in all three rotation axes is $\sim 10$\,${\upmu}$m/rad. This performance impact is similar to that of the triple-mirror-assembly of the GRACE-FO LRI, where the misalignment of the three mirrors introduced a TTL coupling of less than 20\,${\upmu}$m/rad in all three rotation axes\cite{schutze2015PhD}.
+
+\begin{figure}
+    \centering
+    \includegraphics{fig7.pdf}
+    \caption{Angular motion of the local S/C causes the received beam's incidence angle at the receive aperture to change (the abscissas). A steering mirror is actuated (a, b) via two independent DWS control loops that zero the $\text{DWS}_{\text{h}}$ and $\text{DWS}_{\text{v}}$ signals in QPD1 (c, d), keeping the RX and LO phasefronts nearly parallel at both detectors. QPD2 is out of loop and measures nearly zero $\text{DWS}_{\text{h}}$ and $\text{DWS}_{\text{v}}$ (e, f). The TX IS ensures that the TX beam is antiparallel to the RX beam in the inter-S/C path (g, h). The RX IS and LO IS ensure that the RX and LO beams experience minimal beam walk at the detectors (i-l). In the resulting configuration, TTL coupling is minimized, as measured both in the local S/C (m, n), and at the distant S/C (o, p).}
+    \label{figure:opt-sim-1}	
+\end{figure}
+
+Finally, a thermal analysis is carried out to ensure that the proposed OB layout is robust against thermoelastic deformation and refractive index variations due to temperature fluctuations. This analysis is of particular importance due to the fact that the RX and LO imaging systems both feature a different set of components on their respective sensitive paths. This means that, e.g., any thermal fluctuations introduced by lenses L3 and L4 are not common-mode between the interfering beams.
+
+The expected thermal drift on the optical bench is $\pm 3$\,K/orbit~\cite{Kornfeld2019}, hence, the temperature is swept within this range and both the thermoelastic expansion and the change of refractive index are coherently applied to all optical components. The components are assumed to be attached to a baseplate that expands uniformly, changing the components' positions w.r.t.~the baseplate's c.m.; For the optical components, the thermal coefficients of fused silica are used, $\alpha=5.5\times10^{-7}$\,1/K, and $\beta=9.6\times10^{-6}$\,1/K, where $\alpha$ measures the fractional length change ($\Delta L / L$ per Kelvin) and $\beta$ measures the fractional refractive index change ($\Delta n / n$ per Kelvin). On the other hand, the baseplate is assumed to be made of Titanium with $\alpha=8.6\times 10^{-6}$\,1/K. The results are shown in Figure~\ref{figure:thermal_analysis}. This shows the maximum magnitude of the total TTL coupling of $18.1$\,$\upmu$m/rad and $1.16$\,$\upmu$m/rad over $300$\,$\upmu$rad in yaw and pitch, respectively. These are both below the GRACE-FO requirement of $80$\,$\upmu$m/rad~\cite{Nicklaus2017}, and thus verify the feasibility of the design in terms of the orbital thermal drift.
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=1.0]{fig8.pdf}
+    \caption{Thermal analysis. The temperature is swept in the $\pm 3$\,K range in seven steps, and the TTL coupling simulation is carried out for each step of temperature and RX beam tilt in the pitch and yaw degrees of freedom. The shaded regions shown in the plots are bounded by the maximum and minimum results for TX pointing error (a, b), RX beam walk (c, d), LO beam walk (e, f), local TTL coupling (g, h), and	 TX beam TTL coupling (i, j) throughout the temperature range.}
+    \label{figure:thermal_analysis}
+\end{figure}
+
+
+
+\section{Summary and outlook}
+\label{section:conclusions}
+
+Following on the success of the GRACE-FO LRI, a US-German collaboration is conducting preparatory studies for advancing the LRI design and technology under the GRACE-ICARUS project~\cite{Flechtner2020}. In parallel, ESA has approved preparatory studies and instrument pre-developments for a Next Generation Gravity Mission~\cite{Nicklaus2020, Haagmans2020}. In this context, we have put forward an optical bench design for a next-generation LRI.
+
+The design follows an on-axis topology in which the RX, TX and LO beams' paths coincide. A series of Keplerian telescope imaging systems are configured to: $i.$ achieve the retro-reflective function without the need for a retroreflector; $ii.$ adapt the size of the received beam and the local oscillator beam to the active area of the quadrant photodiodes; and $iii.$ adjust the size of the transmitted beam to match the size of the RX/TX aperture and decrease its divergence to relax the laser power requirements. 
+
+The imaging systems, in combination with an active steering mirror using differential wavefront sensing loops, ensure optimal overlap between the interfering RX and LO beams at the detectors, as well as near-perfect TX beam pointing to the remote S/C. The optimal RX/LO overlap maximizes the local carrier-to-noise ratio, and the accurate TX beam pointing maximizes the optical power at the remote S/C, regardless of the attitude of the local S/C. 
+
+The optical bench functionalities and limitations are demonstrated by means of a computer model using the IFOCAD C++ libraries. The coupling of the attitude of the local S/C to the inter-satellite range measurement is computed, and it is found to be well within the required level of $100\,\upmu$m/rad. A thermal analysis accounting for the effects of thermoelastic expansion of the optical bench components and baseplate, and refractive index fluctuations of the optics, is carried out to verify the robustness of the proposed design against the temperature fluctuations expected in orbit.
+
+The proposed layout uses a single telescope in the RX and TX beam path, enhancing the light collecting area and decreasing the TX beam far field divergence. Since this design requires only a single baffle, the footprint of the LRI in the S/C can be made smaller compared to off-axis designs like the GRACE-FO LRI, which hosted a retroreflector that was separate from the OB assembly, leading to significantly increased complexity of assembly and thermal control.
+
+An experimental realization of the proposed OB design is being conducted at the Albert Einstein Institute. While the primary functions of the OB have been demonstrated via the optical simulations presented in this paper, several questions remain to be investigated experimentally, notably the coupling of polarization imperfections and fluctuations, and stray light, into the length and angular measurements.
+
+
+\vspace{6pt}
+
+\authorcontributions{Conceptualization, Y.Y. and V.M.; methodology, K.Y. and M.D.A; software, K.Y., M.D.A., and D.W.; resources, J.J.E.D.; writing---original draft preparation, Y.Y., K.Y., M.D.A, D.W., J.J.E.D. and V.M.; writing---review and editing, M.D.A.; project administration, M.D.A., J.J.E.D., V.M., J.J., and G.H.; funding acquisition, G.H.; All authors have read and agreed to the published version of the manuscript.}
+
+\acknowledgments{This work has been supported by: the Chinese Academy of Sciences (CAS) and the Max Planck Society (MPG) in the framework of the LEGACY cooperation on low-frequency gravitational-wave astronomy (M.IF.A.QOP18098); The Deutsche Forschungsgemeinschaft (DFG, German Research Foundation, Project-ID 434617780, SFB 1464). Clusters of Excellence “QuantumFrontiers: Light and Matter at the Quantum Frontier: Foundations and Applications in Metrology” (EXC-2123, project number: 390837967); PhoenixD: “Photonics, Optics, and Engineering – Innovation Across Disciplines” (EXC-2122, project number: 322 390833453).}
+
+\conflictsofinterest{The authors declare no conflict of interest.}
+
+\abbreviations{The following abbreviations are used in this manuscript:\\
+
+\noindent
+\begin{tabular}{ll}
+c.m. & Center-of-mass \\
+CNR & Carrier to noise density \\
+DLR & Deutsches Zentrum f\"ur Luft- und Raumfahrt \\
+DWS & Differential Wavefront Sensing \\
+ESA & European Space Agency \\
+FSM & Fast steering mirror \\
+GPS & Global Positioning System \\
+GRACE & Gravity Recovery and Climate Experiment \\
+GRACE-FO & Gravity Recovery and Climate Experiment Follow-On \\
+IS & Imaging system \\
+LISA & Laser Interferometer Space Antenna \\
+LO & Local oscillator (beam) \\
+LPS & Longitudinal pathlength signal \\
+LRI & Laser Ranging Interferometer \\
+MEM & Multimode expansion method \\
+NASA & National Aeronautics and Space Administration \\
+OB & Optical Bench \\
+PBS & Polarizing beamsplitter \\
+QPD & Quadrant Photodiode \\
+RP & Reference point \\
+RX & Received (beam) \\
+S/C & Spacecraft \\
+SEPD & Single-element photodiode \\
+TTL & Tilt-to-length (coupling) \\
+TX & Transmit (beam) \\
+\end{tabular}}
+
+\vspace{12pt}
+
+\noindent
+\textbf{List of commonly used symbols}
+
+\noindent
+{\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{ll}
+$m_i~\mathrm{with}~i \in \left\{\mathrm{RX,LO,TX} \right\} $ & Angular magnification of the $i$-beam \\
+$\alpha_{i,\mathrm{IN}}~\mathrm{with}~i \in \left\{\mathrm{RX,LO,TX} \right\} $ & Angle of the $i$-beam at the entrance pupil \\
+$\alpha_{i,\mathrm{OUT}}~\mathrm{with}~i \in \left\{\mathrm{RX,LO,TX} \right\} $ & Angle of the $i$-beam at the exit pupil \\
+$r_{\mathrm{TX/RX AP}}$ & Receive and transmit beam aperture radius \\
+$\omega_0$ & Waist radius of the LO beam at the fiber injector \\
+$\eta$ & Heterodyne efficiency \\
+$\theta_{\mathrm{TX}}$ & Half-angle divergence ($1/e^2$) of the TX beam \\
+$\phi$ & Interferometric phase measured by a SEPD \\
+$\phi_{A...D}$ & Interferometric phase measured by a segment of a QPD \\
+$ k = 2 \pi / \lambda$ & The wavenumber, with $\lambda$ the wavelength \\
+\end{tabular}}
+
+
+\end{paracol}
+\reftitle{References}
+
+%\externalbibliography{yes}
+
+
+\begin{thebibliography}{999}
+
+\bibitem[Tapley \em{et~al.}(2004)Tapley, Bettadpur, Watkins, and
+  Reigber]{Tapley2004}
+Tapley, B.D.; Bettadpur, S.; Watkins, M.; Reigber, C.
+\newblock The gravity recovery and climate experiment: Mission overview and
+  early results.
+\newblock {\em Geophysical Research Letters} {\bf 2004}, {\em 31},~n/a--n/a.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1029/2004gl019920}{\detokenize{10.1029/2004gl019920}}}.
+
+\bibitem[Kornfeld \em{et~al.}(2019)Kornfeld, Arnold, Gross, Dahya, Klipstein,
+  Gath, and Bettadpur]{Kornfeld2019}
+Kornfeld, R.P.; Arnold, B.W.; Gross, M.A.; Dahya, N.T.; Klipstein, W.M.; Gath,
+  P.F.; Bettadpur, S.
+\newblock {GRACE}-{FO}: The Gravity Recovery and Climate Experiment Follow-On
+  Mission.
+\newblock {\em Journal of Spacecraft and Rockets} {\bf 2019}, {\em
+  56},~931--951.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.2514/1.a34326}{\detokenize{10.2514/1.a34326}}}.
+
+\bibitem[Tapley \em{et~al.}(2019)Tapley, Watkins, Flechtner, Reigber,
+  Bettadpur, Rodell, Sasgen, Famiglietti, Landerer, Chambers, Reager, Gardner,
+  Save, Ivins, Swenson, Boening, Dahle, Wiese, Dobslaw, Tamisiea, and
+  Velicogna]{Tapley2019}
+Tapley, B.D.; Watkins, M.M.; Flechtner, F.; Reigber, C.; Bettadpur, S.; Rodell,
+  M.; Sasgen, I.; Famiglietti, J.S.; Landerer, F.W.; Chambers, D.P.; Reager,
+  J.T.; Gardner, A.S.; Save, H.; Ivins, E.R.; Swenson, S.C.; Boening, C.;
+  Dahle, C.; Wiese, D.N.; Dobslaw, H.; Tamisiea, M.E.; Velicogna, I.
+\newblock Contributions of {GRACE} to understanding climate change.
+\newblock {\em Nature Climate Change} {\bf 2019}, {\em 9},~358--369.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1038/s41558-019-0456-2}{\detokenize{10.1038/s41558-019-0456-2}}}.
+
+\bibitem[Velicogna \em{et~al.}(2020)Velicogna, Mohajerani, A, Landerer,
+  Mouginot, Noel, Rignot, Sutterley, Broeke, Wessem, and Wiese]{Velicogna2020}
+Velicogna, I.; Mohajerani, Y.; A, G.; Landerer, F.; Mouginot, J.; Noel, B.;
+  Rignot, E.; Sutterley, T.; Broeke, M.; Wessem, M.; Wiese, D.
+\newblock Continuity of Ice Sheet Mass Loss in Greenland and Antarctica From
+  the {GRACE} and {GRACE} Follow-On Missions.
+\newblock {\em Geophysical Research Letters} {\bf 2020}, {\em 47}.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1029/2020gl087291}{\detokenize{10.1029/2020gl087291}}}.
+
+\bibitem[Landerer \em{et~al.}(2020)Landerer, Flechtner, Save, Webb, Bandikova,
+  Bertiger, Bettadpur, Byun, Dahle, Dobslaw, Fahnestock, Harvey, Kang,
+  Kruizinga, Loomis, McCullough, Murb\"{o}ck, Nagel, Paik, Pie, Poole,
+  Strekalov, Tamisiea, Wang, Watkins, Wen, Wiese, and Yuan]{Landerer2020}
+Landerer, F.W.; Flechtner, F.M.; Save, H.; Webb, F.H.; Bandikova, T.; Bertiger,
+  W.I.; Bettadpur, S.V.; Byun, S.H.; Dahle, C.; Dobslaw, H.; Fahnestock, E.;
+  Harvey, N.; Kang, Z.; Kruizinga, G.L.H.; Loomis, B.D.; McCullough, C.;
+  Murb\"{o}ck, M.; Nagel, P.; Paik, M.; Pie, N.; Poole, S.; Strekalov, D.;
+  Tamisiea, M.E.; Wang, F.; Watkins, M.M.; Wen, H.Y.; Wiese, D.N.; Yuan, D.N.
+\newblock Extending the Global Mass Change Data Record: {GRACE} Follow-On
+  Instrument and Science Data Performance.
+\newblock {\em Geophysical Research Letters} {\bf 2020}, {\em 47}.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1029/2020gl088306}{\detokenize{10.1029/2020gl088306}}}.
+
+\bibitem[Spero(2021)]{Spero2021}
+Spero, R.
+\newblock Point-mass sensitivity of gravimetric satellites.
+\newblock {\em Advances in Space Research} {\bf 2021}, {\em 67},~1656--1664.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1016/j.asr.2020.12.019}{10.1016/j.asr.\allowbreak 2020.12.019}}.
+
+\bibitem[Amaro-Seoane \em{et~al.}(2017)Amaro-Seoane, Audley, Babak, Baker,
+  Barausse, Bender, Berti, Binetruy, Born, Bortoluzzi, Camp, Caprini, Cardoso,
+  Colpi, Conklin, Cornish, Cutler, Danzmann, Dolesi, Ferraioli, Ferroni,
+  Fitzsimons, Gair, Bote, Giardini, Gibert, Grimani, Halloin, Heinzel, Hertog,
+  Hewitson, Holley-Bockelmann, Hollington, Hueller, Inchauspe, Jetzer,
+  Karnesis, Killow, Klein, Klipstein, Korsakova, Larson, Livas, Lloro, Man,
+  Mance, Martino, Mateos, McKenzie, McWilliams, Miller, Mueller, Nardini,
+  Nelemans, Nofrarias, Petiteau, Pivato, Plagnol, Porter, Reiche, Robertson,
+  Robertson, Rossi, Russano, Schutz, Sesana, Shoemaker, Slutsky, Sopuerta,
+  Sumner, Tamanini, Thorpe, Troebs, Vallisneri, Vecchio, Vetrugno, Vitale,
+  Volonteri, Wanner, Ward, Wass, Weber, Ziemer, and Zweifel]{LISA}
+Amaro-Seoane, P.; Audley, H.; Babak, S.; Baker, J.; Barausse, E.; Bender, P.;
+  Berti, E.; Binetruy, P.; Born, M.; Bortoluzzi, D.; Camp, J.; Caprini, C.;
+  Cardoso, V.; Colpi, M.; Conklin, J.; Cornish, N.; Cutler, C.; Danzmann, K.;
+  Dolesi, R.; Ferraioli, L.; Ferroni, V.; Fitzsimons, E.; Gair, J.; Bote, L.G.;
+  Giardini, D.; Gibert, F.; Grimani, C.; Halloin, H.; Heinzel, G.; Hertog, T.;
+  Hewitson, M.; Holley-Bockelmann, K.; Hollington, D.; Hueller, M.; Inchauspe,
+  H.; Jetzer, P.; Karnesis, N.; Killow, C.; Klein, A.; Klipstein, B.;
+  Korsakova, N.; Larson, S.L.; Livas, J.; Lloro, I.; Man, N.; Mance, D.;
+  Martino, J.; Mateos, I.; McKenzie, K.; McWilliams, S.T.; Miller, C.; Mueller,
+  G.; Nardini, G.; Nelemans, G.; Nofrarias, M.; Petiteau, A.; Pivato, P.;
+  Plagnol, E.; Porter, E.; Reiche, J.; Robertson, D.; Robertson, N.; Rossi, E.;
+  Russano, G.; Schutz, B.; Sesana, A.; Shoemaker, D.; Slutsky, J.; Sopuerta,
+  C.F.; Sumner, T.; Tamanini, N.; Thorpe, I.; Troebs, M.; Vallisneri, M.;
+  Vecchio, A.; Vetrugno, D.; Vitale, S.; Volonteri, M.; Wanner, G.; Ward, H.;
+  Wass, P.; Weber, W.; Ziemer, J.; Zweifel, P.
+\newblock Laser Interferometer Space Antenna,  2017,
+  \href{http://xxx.lanl.gov/abs/arXiv:1702.00786}{{\normalfont
+  [arXiv:1702.00786]}}.
+
+\bibitem[Luo \em{et~al.}(2020)Luo, Guo, Jin, Wu, and Hu]{Luo2020}
+Luo, Z.; Guo, Z.; Jin, G.; Wu, Y.; Hu, W.
+\newblock A brief analysis to Taiji: Science and technology.
+\newblock {\em Results in Physics} {\bf 2020}, {\em 16},~102918.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1016/j.rinp.2019.102918}{\detokenize{10.1016/j.rinp.2019.102918}}}.
+
+\bibitem[Luo \em{et~al.}(2016)Luo, Chen, Duan, Gong, Hu, Ji, Liu, Mei,
+  Milyukov, Sazhin, Shao, Toth, Tu, Wang, Wang, Yeh, Zhan, Zhang, Zharov, and
+  Zhou]{Luo2016}
+Luo, J.; Chen, L.S.; Duan, H.Z.; Gong, Y.G.; Hu, S.; Ji, J.; Liu, Q.; Mei, J.;
+  Milyukov, V.; Sazhin, M.; Shao, C.G.; Toth, V.T.; Tu, H.B.; Wang, Y.; Wang,
+  Y.; Yeh, H.C.; Zhan, M.S.; Zhang, Y.; Zharov, V.; Zhou, Z.B.
+\newblock {TianQin}: a space-borne gravitational wave detector.
+\newblock {\em Classical and Quantum Gravity} {\bf 2016}, {\em 33},~035010.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1088/0264-9381/33/3/035010}{\detokenize{10.1088/0264-9381/33/3/035010}}}.
+
+\bibitem[Mandel \em{et~al.}(2020)Mandel, Sell, Chwalla, Schuldt, Krauser,
+  Weise, and Braxmaier]{Mandel2020}
+Mandel, O.; Sell, A.; Chwalla, M.; Schuldt, T.; Krauser, J.; Weise, D.;
+  Braxmaier, C.
+\newblock Architecture and performance analysis of an optical metrology
+  terminal for satellite-to-satellite laser ranging.
+\newblock {\em Applied Optics} {\bf 2020}, {\em 59},~653.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1364/ao.378658}{\detokenize{10.1364/ao.378658}}}.
+
+\bibitem[M{\"u}ller(2017)]{Muller2017PhD}
+M{\"u}ller, V.
+\newblock Design considerations for future geodesy missions and for space laser
+  interferometry.
+\newblock PhD thesis, Hannover: Gottfried Wilhelm Leibniz Universit{\"a}t
+  Hannover,  2017.
+
+\bibitem[Francis \em{et~al.}(2017)Francis, Lam, McClelland, and
+  Shaddock]{Francis2017}
+Francis, S.P.; Lam, T.T.Y.; McClelland, D.E.; Shaddock, D.A.
+\newblock Multi-link laser interferometry architecture for interspacecraft
+  displacement metrology.
+\newblock {\em Journal of Geodesy} {\bf 2017}, {\em 92},~241--251.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1007/s00190-017-1059-1}{\detokenize{10.1007/s00190-017-1059-1}}}.
+
+\bibitem[Nicklaus \em{et~al.}(2017)Nicklaus, Baatzsch, Diekmann, Gilles,
+  Zender, Sheard, Heinzel, Herding, Dehne, Voss, Guenther, B\"{o}hme, Mueller,
+  Schuetze, and Stede]{Nicklaus2017}
+Nicklaus, K.; Baatzsch, A.; Diekmann, C.; Gilles, F.; Zender, B.; Sheard, B.;
+  Heinzel, G.; Herding, M.; Dehne, M.; Voss, K.; Guenther, B.; B\"{o}hme, S.;
+  Mueller, V.; Schuetze, D.; Stede, G.
+\newblock Optical bench of the laser ranging interferometer on grace follow-on.
+\newblock  International Conference on Space Optics {\textemdash} {ICSO} 2014;
+  Cugny, B.; Sodnik, Z.; Karafolas, N., Eds. {SPIE},  2017.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1117/12.2304195}{\detokenize{10.1117/12.2304195}}}.
+
+\bibitem[Francis \em{et~al.}(2014)Francis, Lam, McKenzie, Sutton, Ward,
+  McClelland, and Shaddock]{Francis2014}
+Francis, S.P.; Lam, T.T.Y.; McKenzie, K.; Sutton, A.J.; Ward, R.L.; McClelland,
+  D.E.; Shaddock, D.A.
+\newblock Weak-light phase tracking with a low cycle slip rate.
+\newblock {\em Optics Letters} {\bf 2014}, {\em 39},~5251.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1364/ol.39.005251}{\detokenize{10.1364/ol.39.005251}}}.
+
+\bibitem[Dick \em{et~al.}(2008)Dick, Tu, Strekalov, Birnbaum, and Yu]{Dick2008}
+Dick, G.J.; Tu, M.R.; Strekalov, M.D.; Birnbaum, K.; Yu, N.
+\newblock Optimal phase lock at femtowatt power levels for coherent optical
+  deep-space transponder.
+\newblock {\em IPN Prog.~Rep.} {\bf 2008}, {\em 42},~1--17.
+
+\bibitem[Wegener \em{et~al.}(2020)Wegener, M\"{u}ller, Heinzel, and
+  Misfeldt]{Wegener2020}
+Wegener, H.; M\"{u}ller, V.; Heinzel, G.; Misfeldt, M.
+\newblock Tilt-to-Length Coupling in the {GRACE} Follow-On Laser Ranging
+  Interferometer.
+\newblock {\em Journal of Spacecraft and Rockets} {\bf 2020}, {\em
+  57},~1362--1372.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.2514/1.a34790}{\detokenize{10.2514/1.a34790}}}.
+
+\bibitem[Nicklaus \em{et~al.}(2020)Nicklaus, Cesare, Massotti, Bonino, Mottini,
+  Pisani, and Silvestrin]{Nicklaus2020}
+Nicklaus, K.; Cesare, S.; Massotti, L.; Bonino, L.; Mottini, S.; Pisani, M.;
+  Silvestrin, P.
+\newblock Laser metrology concept consolidation for NGGM.
+\newblock {\em CEAS Space Journal} {\bf 2020}, {\em 12},~313--330.
+
+\bibitem[Sheard \em{et~al.}(2012)Sheard, Heinzel, Danzmann, Shaddock,
+  Klipstein, and Folkner]{Sheard2012}
+Sheard, B.S.; Heinzel, G.; Danzmann, K.; Shaddock, D.A.; Klipstein, W.M.;
+  Folkner, W.M.
+\newblock Intersatellite laser ranging instrument for the {GRACE} follow-on
+  mission.
+\newblock {\em Journal of Geodesy} {\bf 2012}, {\em 86},~1083--1095.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1007/s00190-012-0566-3}{\detokenize{10.1007/s00190-012-0566-3}}}.
+
+\bibitem[Abich \em{et~al.}(2019)Abich, Abramovici, Amparan, Baatzsch, Okihiro,
+  Barr, Bize, Bogan, Braxmaier, Burke, Clark, Dahl, Dahl, Danzmann, Davis,
+  de~Vine, Dickson, Dubovitsky, Eckardt, Ester, Barranco, Flatscher, Flechtner,
+  Folkner, Francis, Gilbert, Gilles, Gohlke, Grossard, Guenther, Hager, Hauden,
+  Heine, Heinzel, Herding, Hinz, Howell, Katsumura, Kaufer, Klipstein, Koch,
+  Kruger, Larsen, Lebeda, Lebeda, Leikert, Liebe, Liu, Lobmeyer, Mahrdt,
+  Mangoldt, McKenzie, Misfeldt, Morton, M\"{u}ller, Murray, Nguyen, Nicklaus,
+  Pierce, Ravich, Reavis, Reiche, Sanjuan, Sch\"{u}tze, Seiter, Shaddock,
+  Sheard, Sileo, Spero, Spiers, Stede, Stephens, Sutton, Trinh, Voss, Wang,
+  Wang, Ware, Wegener, Windisch, Woodruff, Zender, and Zimmermann]{Abich2019}
+Abich, K.; Abramovici, A.; Amparan, B.; Baatzsch, A.; Okihiro, B.B.; Barr,
+  D.C.; Bize, M.P.; Bogan, C.; Braxmaier, C.; Burke, M.J.; Clark, K.C.; Dahl,
+  C.; Dahl, K.; Danzmann, K.; Davis, M.A.; de~Vine, G.; Dickson, J.A.;
+  Dubovitsky, S.; Eckardt, A.; Ester, T.; Barranco, G.F.; Flatscher, R.;
+  Flechtner, F.; Folkner, W.M.; Francis, S.; Gilbert, M.S.; Gilles, F.; Gohlke,
+  M.; Grossard, N.; Guenther, B.; Hager, P.; Hauden, J.; Heine, F.; Heinzel,
+  G.; Herding, M.; Hinz, M.; Howell, J.; Katsumura, M.; Kaufer, M.; Klipstein,
+  W.; Koch, A.; Kruger, M.; Larsen, K.; Lebeda, A.; Lebeda, A.; Leikert, T.;
+  Liebe, C.C.; Liu, J.; Lobmeyer, L.; Mahrdt, C.; Mangoldt, T.; McKenzie, K.;
+  Misfeldt, M.; Morton, P.R.; M\"{u}ller, V.; Murray, A.T.; Nguyen, D.J.;
+  Nicklaus, K.; Pierce, R.; Ravich, J.A.; Reavis, G.; Reiche, J.; Sanjuan, J.;
+  Sch\"{u}tze, D.; Seiter, C.; Shaddock, D.; Sheard, B.; Sileo, M.; Spero, R.;
+  Spiers, G.; Stede, G.; Stephens, M.; Sutton, A.; Trinh, J.; Voss, K.; Wang,
+  D.; Wang, R.T.; Ware, B.; Wegener, H.; Windisch, S.; Woodruff, C.; Zender,
+  B.; Zimmermann, M.
+\newblock In-Orbit Performance of the {GRACE} Follow-on Laser Ranging
+  Interferometer.
+\newblock {\em Physical Review Letters} {\bf 2019}, {\em 123}.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1103/physrevlett.123.031101}{\detokenize{10.1103/physrevlett.123.031101}}}.
+
+\bibitem[Kaushal and Kaddoum(2017)]{Kaushal2017}
+Kaushal, H.; Kaddoum, G.
+\newblock Optical Communication in Space: Challenges and Mitigation Techniques.
+\newblock {\em {IEEE} Communications Surveys {\&} Tutorials} {\bf 2017}, {\em
+  19},~57--96.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1109/comst.2016.2603518}{\detokenize{10.1109/comst.2016.2603518}}}.
+
+\bibitem[Heinzel \em{et~al.}(2020)Heinzel, {\'{A}}lvarez, Pizzella, Brause, and
+  Delgado]{Heinzel2020}
+Heinzel, G.; {\'{A}}lvarez, M.D.; Pizzella, A.; Brause, N.; Delgado, J.J.E.
+\newblock Tracking Length and Differential-Wavefront-Sensing Signals from
+  Quadrant Photodiodes in Heterodyne Interferometers with Digital
+  Phase-Locked-Loop Readout.
+\newblock {\em Physical Review Applied} {\bf 2020}, {\em 14}.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1103/physrevapplied.14.054013}{\detokenize{10.1103/physrevapplied.14.054013}}}.
+
+\bibitem[Chwalla \em{et~al.}(2020)Chwalla, Danzmann, {\'{A}}lvarez, Delgado,
+  Barranco, Fitzsimons, Gerberding, Heinzel, Killow, Lieser, Perreur-Lloyd,
+  Robertson, Rohr, Schuster, Schwarze, Tr\"{o}bs, Wanner, and
+  Ward]{Chwalla2020}
+Chwalla, M.; Danzmann, K.; {\'{A}}lvarez, M.D.; Delgado, J.E.; Barranco, G.F.;
+  Fitzsimons, E.; Gerberding, O.; Heinzel, G.; Killow, C.; Lieser, M.;
+  Perreur-Lloyd, M.; Robertson, D.; Rohr, J.; Schuster, S.; Schwarze, T.;
+  Tr\"{o}bs, M.; Wanner, G.; Ward, H.
+\newblock Optical Suppression of Tilt-to-Length Coupling in the {LISA} Long-Arm
+  Interferometer.
+\newblock {\em Physical Review Applied} {\bf 2020}, {\em 14}.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1103/physrevapplied.14.014030}{\detokenize{10.1103/physrevapplied.14.014030}}}.
+
+\bibitem[Schuster(2017)]{Schuster17PhD}
+Schuster, S.
+\newblock {Tilt-to-length coupling and diffraction aspects in satellite
+  interferometry}.
+\newblock PhD thesis, Leibniz Universit\"at Hannover,  2017.
+
+\bibitem[{IfoCAD}()]{Ifocad}
+{IfoCAD}.
+\newblock http://www.lisa.aei-hannover.de/ifocad/.
+
+\bibitem[Wanner \em{et~al.}(2012)Wanner, Heinzel, Kochkina, Mahrdt, Sheard,
+  Schuster, and Danzmann]{Wanner12OC}
+Wanner, G.; Heinzel, G.; Kochkina, E.; Mahrdt, C.; Sheard, B.S.; Schuster, S.;
+  Danzmann, K.
+\newblock {Methods for simulating the readout of lengths and angles in laser
+  interferometers with Gaussian beams}.
+\newblock {\em Optics communications} {\bf 2012}, {\em 285},~4831--4839.
+
+\bibitem[Wanner \em{et~al.}(2015)Wanner, Schuster, Tr\"{o}bs, and
+  Heinzel]{Wanner2015}
+Wanner, G.; Schuster, S.; Tr\"{o}bs, M.; Heinzel, G.
+\newblock A brief comparison of optical pathlength difference and various
+  definitions for the interferometric phase.
+\newblock {\em Journal of Physics: Conference Series} {\bf 2015}, {\em
+  610},~012043.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1088/1742-6596/610/1/012043}{\detokenize{10.1088/1742-6596/610/1/012043}}}.
+
+\bibitem[Yoshino(2020)]{Yoshino2020}
+Yoshino, T.
+\newblock Precise phase theory for accuracy improvement in a fiber probe
+  interferometer for nanometric sensing, taking into account fiber coupling.
+\newblock {\em Journal of the Optical Society of America B} {\bf 2020}, {\em
+  37},~2026.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1364/josab.390836}{\detokenize{10.1364/josab.390836}}}.
+
+\bibitem[Kaune(2021)]{Kaune2021PhD}
+Kaune, B.
+\newblock In-orbit Stability Analysis of the LISA Pathfinder Optical Metrology:
+  Photoreceivers and Polarisation,  2021.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.15488/10887}{\detokenize{10.15488/10887}}}.
+
+\bibitem[Isleif(2018)]{Isleif2018PhD}
+Isleif, K.S.
+\newblock {Laser interferometry for LISA and satellite geodesy missions}.
+\newblock PhD thesis, Leibniz Universit\"at Hannover,  2018.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/https://doi.org/10.15488/3526}{\detokenize{https://doi.org/10.15488/3526}}}.
+
+\bibitem[Mahrdt(2014)]{Mahrdt2014PhD}
+Mahrdt, C.
+\newblock Laser link acquisition for the GRACE follow-on laser ranging
+  interferometer,  2014.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.15488/8321}{\detokenize{10.15488/8321}}}.
+
+\bibitem[{Schilling, Roland}()]{Optocad}
+{Schilling, Roland}.
+\newblock http://www2.mpq.mpg.de/~ros/optocad/.
+
+\bibitem[Sch{\"u}tze(2015)]{schutze2015PhD}
+Sch{\"u}tze, D.
+\newblock Intersatellite laser interferometry: test environments for GRACE
+  follow-on.
+\newblock PhD thesis, Hannover: Gottfried Wilhelm Leibniz Universit{\"a}t
+  Hannover,  2015.
+
+\bibitem[Flechtner(2020)]{Flechtner2020}
+Flechtner, F.M.
+\newblock Realization of a Satellite Mission" GRACE-I" for parallel Observation
+  of Changing Global Water Resources and Biodiversity.
+\newblock  AGU Fall Meeting Abstracts,  2020, Vol. 2020, pp. G020--07.
+
+\bibitem[Haagmans \em{et~al.}(2020)Haagmans, Siemes, Massotti, Carraz, and
+  Silvestrin]{Haagmans2020}
+Haagmans, R.; Siemes, C.; Massotti, L.; Carraz, O.; Silvestrin, P.
+\newblock {ESA}'s next-generation gravity mission concepts.
+\newblock {\em Rendiconti Lincei. Scienze Fisiche e Naturali} {\bf 2020}, {\em
+  31},~15--25.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1007/s12210-020-00875-0}{\detokenize{10.1007/s12210-020-00875-0}}}.
+
+\end{thebibliography}
+
+
+
+\end{document}
+
